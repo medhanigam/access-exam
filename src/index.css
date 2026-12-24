@@ -1,0 +1,564 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --text: #1a1a1a;
+  --border: #1a1a1a;
+  --button-bg: #0c2340;
+  --button-text: #ffffff;
+  --button-border: #0c2340;
+  --secondary-bg: #ffffff;
+  --secondary-text: #0c2340;
+  --focus: #9a3412;
+  --subtle: #f4f4f4;
+  --danger: #7f1d1d;
+  --link: #083e9e;
+  --hint: #333333;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0e0e0e;
+  --text: #f5f5f5;
+  --border: #f5f5f5;
+  --button-bg: #f5f5f5;
+  --button-text: #0e0e0e;
+  --button-border: #f5f5f5;
+  --secondary-bg: #0e0e0e;
+  --secondary-text: #f5f5f5;
+  --focus: #ffbf47;
+  --subtle: #1c1c1c;
+  --danger: #ffc9c9;
+  --link: #9ec1ff;
+  --hint: #e4e4e4;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', Calibri, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+fieldset {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  font-size: 2rem;
+  line-height: 1.25;
+}
+
+h2 {
+  margin: 1.75rem 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+p,
+ul,
+ol {
+  margin-bottom: 1rem;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.15em;
+}
+
+a:not(.button) {
+  text-decoration: underline;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 2;
+  transform: translateY(-150%);
+  background: var(--button-bg);
+  color: var(--button-text);
+  padding: 0.6rem 1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 4px solid var(--text);
+}
+
+.header-inner,
+.site-main,
+.footer-inner {
+  width: min(46rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.header-inner,
+.footer-inner {
+  padding-block: 1rem;
+}
+
+.site-main {
+  padding-block: 1.5rem 2.5rem;
+}
+
+.site-main:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.site-footer {
+  border-top: 2px solid var(--text);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.site-name,
+.site-tagline,
+.signed-in {
+  margin: 0;
+}
+
+.site-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.site-tagline,
+.hint,
+.kicker,
+.progress {
+  color: var(--hint);
+}
+
+.header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.signed-in {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.timer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+
+.timer-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.75rem;
+  align-items: baseline;
+  margin: 0;
+}
+
+.timer-label,
+.timer-status {
+  font-weight: 700;
+}
+
+.timer-clock {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border: 3px solid var(--button-border);
+  background: var(--button-bg);
+  color: var(--button-text);
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.secondary {
+  background: var(--secondary-bg);
+  color: var(--secondary-text);
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.button:disabled {
+  background: var(--bg);
+  color: var(--hint);
+  border-color: var(--hint);
+  cursor: not-allowed;
+  text-decoration: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.page > .button,
+.form > .button {
+  margin-top: 0.5rem;
+}
+
+.lede {
+  font-size: 1.25rem;
+}
+
+.form,
+.field,
+.sign-out-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form {
+  margin-top: 1.25rem;
+}
+
+.field {
+  margin-bottom: 0.5rem;
+}
+
+label {
+  font-weight: 700;
+}
+
+input[type='text'],
+input[type='password'] {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+.hint {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.error-summary {
+  padding: 1rem;
+  border: 3px solid var(--danger);
+  background: var(--bg);
+}
+
+.error-summary h2,
+.field-error {
+  color: var(--danger);
+}
+
+.error-summary h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.field-error {
+  margin: 0;
+  font-weight: 700;
+}
+
+.question-nav {
+  margin: 1rem 0 1.5rem;
+}
+
+.question-nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.question-jump {
+  min-width: 3rem;
+  min-height: 3rem;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.question-jump.answered {
+  box-shadow: inset 0.4rem 0 0 var(--text);
+}
+
+.question-jump[aria-current='step'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.question-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.question-fieldset legend {
+  padding: 0;
+  margin-bottom: 0.75rem;
+}
+
+.question-number {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.question-prompt {
+  display: block;
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 0.9rem;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  background: var(--subtle);
+  font-weight: 700;
+  box-shadow: inset 0.45rem 0 0 var(--text);
+}
+
+.option input {
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+  accent-color: var(--button-bg);
+}
+
+.option-letter {
+  min-width: 1.6rem;
+  font-weight: 700;
+}
+
+.help {
+  margin-top: 1.25rem;
+  border: 2px solid var(--border);
+  padding: 0.75rem 1rem;
+}
+
+.help summary {
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 2.5rem;
+}
+
+.check-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.check-field input {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0.2rem;
+  flex: 0 0 auto;
+  accent-color: var(--button-bg);
+}
+
+.review-list {
+  padding-left: 1.25rem;
+}
+
+.review-list li {
+  margin-bottom: 1.5rem;
+}
+
+.review-list li .button {
+  margin-top: 0.25rem;
+}
+
+.review-label {
+  font-weight: 700;
+}
+
+.review-missing {
+  border-bottom: 3px solid var(--text);
+}
+
+.summary {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.summary div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.summary dt {
+  font-weight: 700;
+}
+
+.summary dd {
+  margin: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (max-width: 40rem) {
+  body {
+    font-size: 1.0625rem;
+  }
+
+  h1,
+  .question-prompt {
+    font-size: 1.5rem;
+  }
+
+  .header-tools,
+  .signed-in,
+  .actions,
+  .actions .button,
+  .page > .button,
+  .form > .button,
+  .review-list li .button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .signed-in {
+    text-align: left;
+  }
+
+  .button {
+    justify-content: flex-start;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    color-scheme: light;
+  }
+
+  .button,
+  .question-jump,
+  .option,
+  .help,
+  .error-summary,
+  .site-header,
+  .site-footer {
+    border-color: ButtonText;
+    forced-color-adjust: auto;
+  }
+
+  .button {
+    background: ButtonFace;
+    color: ButtonText;
+  }
+
+  .button:disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+
+  .question-jump[aria-current='step'],
+  .option:has(input:checked) {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  :focus-visible,
+  .skip-link:focus,
+  .site-main:focus {
+    outline: 3px solid Highlight;
+  }
+}
